@@ -1,0 +1,816 @@
+{
+  "version": "1.0",
+  "templates": {
+    "debug": {
+      "id": "debug",
+      "name": "调试经验",
+      "icon": "BugOutlined",
+      "description": "记录 bug 修复过程和问题排查经验",
+      "fileExtension": ".md",
+      "frontmatterFields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "placeholder": "问题简述"
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "tags",
+          "required": false,
+          "placeholder": "添加标签"
+        },
+        {
+          "name": "severity",
+          "label": "严重程度",
+          "type": "select",
+          "required": false,
+          "options": [
+            "critical",
+            "major",
+            "minor",
+            "trivial"
+          ],
+          "default": "minor"
+        },
+        {
+          "name": "status",
+          "label": "状态",
+          "type": "select",
+          "required": false,
+          "options": [
+            "resolved",
+            "workaround",
+            "investigating"
+          ],
+          "default": "resolved"
+        },
+        {
+          "name": "platform",
+          "label": "平台",
+          "type": "text",
+          "required": false,
+          "placeholder": "如 ESP32-S3"
+        },
+        {
+          "name": "created",
+          "label": "创建时间",
+          "type": "date",
+          "required": true
+        }
+      ],
+      "contentTemplate": "## 问题描述\n<!-- 描述遇到的问题现象 -->\n\n## 错误信息\n```\n<!-- 粘贴错误日志 -->\n```\n\n## 根因分析\n<!-- 分析问题的根本原因 -->\n\n## 解决方案\n<!-- 详细描述解决步骤 -->\n\n## 相关代码\n```c\n// 修复后的代码\n```\n\n## 经验总结\n<!-- 这次问题带来的教训或经验 -->\n",
+      "aiPrompt": "请帮我记录这个调试经验。要求：\n1. 标题简洁明了，概括问题本质\n2. 问题描述要包含复现条件\n3. 根因分析要深入，不只是表面现象\n4. 解决方案要具体可操作\n5. 如果有代码修改，请包含关键代码片段\n6. 总结要提炼出可复用的经验"
+    },
+    "snippet": {
+      "id": "snippet",
+      "name": "代码片段",
+      "icon": "CodeOutlined",
+      "description": "保存可复用的代码模板",
+      "fileExtension": ".md",
+      "frontmatterFields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "placeholder": "代码片段名称"
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "tags",
+          "required": false,
+          "placeholder": "添加标签"
+        },
+        {
+          "name": "language",
+          "label": "编程语言",
+          "type": "select",
+          "required": true,
+          "options": [
+            "c",
+            "cpp",
+            "python",
+            "javascript",
+            "typescript",
+            "rust",
+            "go",
+            "shell",
+            "other"
+          ],
+          "default": "c"
+        },
+        {
+          "name": "category",
+          "label": "分类",
+          "type": "select",
+          "required": false,
+          "options": [
+            "driver",
+            "algorithm",
+            "utility",
+            "config",
+            "template",
+            "other"
+          ],
+          "default": "utility"
+        },
+        {
+          "name": "platform",
+          "label": "适用平台",
+          "type": "text",
+          "required": false,
+          "placeholder": "如 ESP-IDF, Arduino"
+        },
+        {
+          "name": "created",
+          "label": "创建时间",
+          "type": "date",
+          "required": true
+        }
+      ],
+      "contentTemplate": "## 功能说明\n<!-- 这段代码的作用 -->\n\n## 代码\n```c\n// 代码内容\n```\n\n## 使用方法\n<!-- 如何使用这段代码 -->\n\n## 依赖说明\n<!-- 需要的头文件、库等 -->\n\n## 注意事项\n<!-- 使用时需要注意的点 -->\n",
+      "aiPrompt": "请帮我保存这个代码片段。要求：\n1. 标题要清晰表达代码功能\n2. 功能说明简洁但完整\n3. 代码要有适当的注释\n4. 说明使用方法和参数\n5. 列出依赖的库或头文件\n6. 提醒使用时的注意事项"
+    },
+    "note": {
+      "id": "note",
+      "name": "开发笔记",
+      "icon": "FileTextOutlined",
+      "description": "记录学习心得和技术要点",
+      "fileExtension": ".md",
+      "frontmatterFields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "placeholder": "笔记标题"
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "tags",
+          "required": false,
+          "placeholder": "添加标签"
+        },
+        {
+          "name": "category",
+          "label": "分类",
+          "type": "select",
+          "required": false,
+          "options": [
+            "learning",
+            "design",
+            "issue",
+            "summary",
+            "reference"
+          ],
+          "default": "learning"
+        },
+        {
+          "name": "created",
+          "label": "创建时间",
+          "type": "date",
+          "required": true
+        }
+      ],
+      "contentTemplate": "## 背景\n<!-- 为什么要记录这个 -->\n\n## 核心内容\n<!-- 主要知识点 -->\n\n## 示例\n<!-- 代码示例或实际案例 -->\n\n## 参考资料\n<!-- 相关链接或文档 -->\n",
+      "aiPrompt": "请帮我记录这个开发笔记。要求：\n1. 标题要能概括核心内容\n2. 说明记录的背景和目的\n3. 核心内容要条理清晰\n4. 如果有代码，请包含示例\n5. 附上相关的参考资料链接"
+    },
+    "config": {
+      "id": "config",
+      "name": "配置模板",
+      "icon": "SettingOutlined",
+      "description": "保存重要的配置文件",
+      "fileExtension": ".md",
+      "frontmatterFields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "placeholder": "配置名称"
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "tags",
+          "required": false,
+          "placeholder": "添加标签"
+        },
+        {
+          "name": "configType",
+          "label": "配置类型",
+          "type": "select",
+          "required": false,
+          "options": [
+            "build",
+            "env",
+            "device",
+            "network",
+            "other"
+          ],
+          "default": "other"
+        },
+        {
+          "name": "platform",
+          "label": "适用平台",
+          "type": "text",
+          "required": false,
+          "placeholder": "如 ESP-IDF 5.x"
+        },
+        {
+          "name": "created",
+          "label": "创建时间",
+          "type": "date",
+          "required": true
+        }
+      ],
+      "contentTemplate": "## 配置说明\n<!-- 这个配置的作用 -->\n\n## 配置内容\n```\n# 配置文件内容\n```\n\n## 关键参数说明\n<!-- 重要参数的含义 -->\n\n## 使用场景\n<!-- 什么情况下使用这个配置 -->\n",
+      "aiPrompt": "请帮我保存这个配置模板。要求：\n1. 标题要清晰表达配置用途\n2. 说明配置的作用和适用场景\n3. 保留完整的配置内容\n4. 解释关键参数的含义\n5. 说明使用时需要修改的地方"
+    },
+    "other": {
+      "id": "other",
+      "name": "其他",
+      "icon": "FolderOutlined",
+      "description": "未归入调试/笔记/代码片段/配置时的经验文档",
+      "fileExtension": ".md",
+      "frontmatterFields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "text",
+          "required": true,
+          "placeholder": "标题"
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "tags",
+          "required": false,
+          "placeholder": "添加标签"
+        },
+        {
+          "name": "created",
+          "label": "创建时间",
+          "type": "date",
+          "required": true
+        }
+      ],
+      "contentTemplate": "## 说明\n<!-- 简要说明 -->\n\n## 内容\n<!-- 详细内容 -->\n",
+      "aiPrompt": "请帮我记录这条经验。要求：标题清晰，内容条理清楚，必要时包含示例或参考。"
+    }
+  },
+  "settings": {
+    "autoAddTimestamp": true,
+    "defaultTags": [],
+    "aiAnalysisEnabled": true
+  },
+  "knowledgeCategories": [
+    {
+      "id": "debug",
+      "name": "调试经验",
+      "icon": "🐛",
+      "silDir": "debug"
+    },
+    {
+      "id": "snippet",
+      "name": "代码片段",
+      "icon": "📝",
+      "silDir": "snippets"
+    },
+    {
+      "id": "config",
+      "name": "配置模板",
+      "icon": "⚙️",
+      "silDir": "configs"
+    },
+    {
+      "id": "other",
+      "name": "其他",
+      "icon": "📁",
+      "silDir": "other"
+    }
+  ],
+  "projectUsages": [
+    {
+      "projectPath": "/Users/wq/Workshop/Software/learn-claude-code",
+      "projectName": "AI编程代理构建器",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.717Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/开源AI编码助手",
+      "projectName": "开源AI编码助手",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-14T18:53:11.904Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/Go",
+      "projectName": "Go",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.446Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/_github",
+      "projectName": "GitHub 仓库索引",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-15T05:43:42.231Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/opencode",
+      "projectName": "开源AI代码助手",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:50:57.482Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/opencode",
+      "projectName": "opencode",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-15T06:23:01.935Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/MiniCPM-o",
+      "projectName": "多模态直播助手",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:50:57.439Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Remote/Macintosh",
+      "projectName": "Macintosh 小电脑",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:50:57.528Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Remote/Mac-Mini-M4",
+      "projectName": "Mac Mini M4",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:50:57.561Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Remote/Jetson",
+      "projectName": "Jetson 连接管理",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:50:57.596Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Remote/DGX-Spark",
+      "projectName": "DGX Spark",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:50:57.628Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Remote/RaspberryPi",
+      "projectName": "树莓派连接管理",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:48.984Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Mobile/Data_sensor",
+      "projectName": "Watch传感器采集",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.017Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Mobile/rokid_glass",
+      "projectName": "Rokid AR眼镜",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.049Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Mobile/Apple_watch",
+      "projectName": "Apple Watch 应用",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.083Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Mobile/Data_reception",
+      "projectName": "传感器数据接收端",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.118Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Linux/OrangePi",
+      "projectName": "OrangePi 5 Plus",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:43.923Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Linux/Echo-Mate",
+      "projectName": "Echo-Mate 桌面机器人",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:43.945Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Linux/TaiShanPai-RK3566",
+      "projectName": "泰山派 RK3566",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:43.964Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Linux/gesture-projection",
+      "projectName": "手势投影交互系统",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:43.985Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Linux/rk3566_animated_face",
+      "projectName": "动态表情显示系统",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:44.018Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/vision-pro-interface",
+      "projectName": "Vision Pro 风格界面",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.152Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/StarPicker",
+      "projectName": "StarPicker 摘星",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.185Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/SoulOS_DataCenter",
+      "projectName": "SoulOS 数据中心",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.219Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/SimpleFOC",
+      "projectName": "SimpleFOC 库",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.253Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/rlottie",
+      "projectName": "rlottie 动画库",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.286Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/openclaw",
+      "projectName": "OpenClaw AI助手",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.321Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/memos-core",
+      "projectName": "MemOS AI记忆后端",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.378Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/memos-1",
+      "projectName": "Memos 笔记系统",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.412Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/esp-idf-versions",
+      "projectName": "ESP-IDF 多版本管理",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.478Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/esp-gmf",
+      "projectName": "ESP-GMF 多媒体框架",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.513Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/esp-dl-docker",
+      "projectName": "ESP-DL Docker 环境",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.545Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/esp-tflite-micro",
+      "projectName": "ESP TFLite Micro",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.580Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/esp-ai-sdk",
+      "projectName": "ESP AI SDK 索引",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.613Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/model-switch",
+      "projectName": "AI模型管理平台",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.646Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/MemOS",
+      "projectName": "AI记忆操作系统",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.680Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/BuildArena",
+      "projectName": "物理工程构建平台",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.754Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/WeChat_bot",
+      "projectName": "微信机器人",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.787Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/web_scraper",
+      "projectName": "网页爬虫工具",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.820Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/gesture-ui-app",
+      "projectName": "手势3D交互界面",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.854Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/social-auto-upload-main",
+      "projectName": "社交媒体自动上传工具",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.887Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/Software/Word_Card_Pronounce",
+      "projectName": "单词卡发音",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.921Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/MiniCPM",
+      "projectName": "MiniCPM",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.953Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/MacroHard",
+      "projectName": "MacroHard Computer-Use",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:49.986Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/Genesis",
+      "projectName": "Genesis AI存在基底",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.020Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/dgx-spark",
+      "projectName": "DGX Spark 开发环境",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.055Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/Claude",
+      "projectName": "Claude 项目集",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.089Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/OpenAIglasses_for_Navigation",
+      "projectName": "AI盲人眼镜",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.122Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/dgx-spark-playbooks",
+      "projectName": "AI工作负载配置手册",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.154Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/learn-claude-code",
+      "projectName": "AI Agent开发教程",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.187Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/smart-pet",
+      "projectName": "智能宠物系统",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.219Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/emotion_recognition_app",
+      "projectName": "实时表情识别App",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.253Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/Model_Switch",
+      "projectName": "大模型统一管理平台",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.285Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/AI/emotion",
+      "projectName": "表情识别",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.340Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/lichuang_object_detect",
+      "projectName": "YOLO11n 目标检测",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.375Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/v3p",
+      "projectName": "V3P 双电机FOC",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.407Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/Sphere_Cyber_Animation",
+      "projectName": "Sphere Cyber 动画",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.440Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/SimpleFOC-examples",
+      "projectName": "SimpleFOC 例程集",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.474Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/OpenSiFli",
+      "projectName": "SiFli SDK (OpenSiFli)",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.507Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/RobotDuck_Head_Esp32",
+      "projectName": "RobotDuck 语音机器人",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.540Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/gimbal-control",
+      "projectName": "PlatformIO云台控制",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.573Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/flickering_candlelight",
+      "projectName": "LED矩阵效果集",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.605Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/matrix-examples",
+      "projectName": "LED矩阵 Arduino例程",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.639Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/K230",
+      "projectName": "K230 开发项目",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.671Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/InkTime",
+      "projectName": "InkTime 墨水屏相框",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.706Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/balance-car",
+      "projectName": "FOC平衡小车",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.738Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/FOC-Projects",
+      "projectName": "FOC-Projects",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.771Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/foc_arduino_build",
+      "projectName": "FOC Arduino编译环境",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.804Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/esp32s3_lottie_demo",
+      "projectName": "ESP32-S3 Lottie动画",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.839Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/esp32s3_matrix",
+      "projectName": "ESP32-S3 LED矩阵",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.870Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/esp32-s3-experience",
+      "projectName": "ESP32-S3 学习资料",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.902Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/ESP32-P4-NANO_Demo",
+      "projectName": "ESP32-P4 NANO Demo",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.934Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/esp32-p4-1",
+      "projectName": "ESP32-P4 LVGL演示集",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:50.968Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/ESP32-P4-WIFI6-Touch-LCD-4B",
+      "projectName": "ESP32-P4 开发板示例",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.000Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/esp32-p4_4.3",
+      "projectName": "ESP32-P4 4.3寸LCD套件",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.034Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/esp32_dual_foc_gimbal",
+      "projectName": "ESP32 双轴FOC云台",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.066Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/esp32_c5_imu",
+      "projectName": "ESP-Spot IMU手势库",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.100Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/esp-echoear-base",
+      "projectName": "EchoEar 智能旋转底座",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.133Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/claude-demos",
+      "projectName": "Claude AI 开发示例",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.166Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/bbTalkie",
+      "projectName": "bbTalkie 对讲机",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.199Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/ESP32-S3-Touch-AMOLED-1",
+      "projectName": "智能穿戴设备",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.232Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/xiaozhi-project",
+      "projectName": "小智AI语音助手",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.264Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/fan_control_project",
+      "projectName": "泰山派风扇控制器",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.318Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/9x14led",
+      "projectName": "赛博项链 9x14 LED",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.351Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/lichuang-examples",
+      "projectName": "立创ESP32-S3例程",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.383Z"
+    },
+    {
+      "projectPath": "/Users/wq/Workshop/MCU/DengFOC-examples",
+      "projectName": "灯哥FOC例程",
+      "templateVersion": "1.0",
+      "initializedAt": "2026-02-16T04:25:51.416Z"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+id: "proj-raspberrypi"
+projectType: "remote"
+name: "树莓派连接管理"
+description: "树莓派状态检查与连接脚本"
+chip: "树莓派系列"
+framework: "bash"
+peripherals:
+  - 树莓派
+tags:
+  - 树莓派
+  - SSH
+  - Linux
+githubUrl: ""
+createdAt: "2026-02-16T04:50:57.659Z"
