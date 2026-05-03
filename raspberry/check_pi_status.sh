@@ -2,42 +2,44 @@
 
 # ==========================================
 # Raspberry Pi 5 Status Check Script
+# via cpolar TCP tunnel
 # ==========================================
 
-DEFAULT_USER="wq"
-DEFAULT_HOST="100.69.235.13"
+DEFAULT_HOST="raspi-cpolar"
 
-TARGET_HOST="${1:-$DEFAULT_HOST}"
-TARGET_USER="$DEFAULT_USER"
+TARGET="${1:-$DEFAULT_HOST}"
 
 echo "----------------------------------------"
-echo "Fetching System Status from: $TARGET_USER@$TARGET_HOST"
+echo "Fetching System Status from: $TARGET"
 echo "----------------------------------------"
 
-# Execute commands remotely via SSH
-ssh -T "$TARGET_USER@$TARGET_HOST" << 'ENDSSH'
+ssh -T "$TARGET" << 'ENDSSH'
     echo "=== CPU Model ==="
     lscpu | grep "Model name"
-    
+
     echo ""
     echo "=== Temperature ==="
     vcgencmd measure_temp
-    
+
     echo ""
     echo "=== Clock Speed (ARM) ==="
     vcgencmd measure_clock arm
-    
+
     echo ""
     echo "=== Memory Usage ==="
     free -h
-    
+
     echo ""
     echo "=== Disk Usage (Root) ==="
     df -h /
-    
+
     echo ""
     echo "=== System Load ==="
     uptime
+
+    echo ""
+    echo "=== cpolar Tunnel Status ==="
+    systemctl is-active cpolar && echo "cpolar: running" || echo "cpolar: stopped"
 ENDSSH
 
 echo "----------------------------------------"

@@ -5,28 +5,35 @@ import json
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse
 
-SSH_HOST = "quserver"
+SSH_HOST = "quserver-cpolar"
 
 SERVERS = [
     {
         "name": "树莓派",
-        "desc": "上科大校园网，Tailscale 穿透",
-        "host": "100.69.235.13",
+        "desc": "cpolar 固定隧道",
+        "host": "1.tcp.cpolar.cn",
+        "port": 21585,
         "user": "wq",
-        "password": "152535",
-        "port": 22,
         "proxy": None,
-        "ssh_cmd": "ssh wq@100.69.235.13",
+        "ssh_cmd": "ssh raspi-cpolar",
     },
     {
         "name": "QuServer",
         "desc": "上科大实验室服务器，经树莓派跳转",
         "host": "10.19.138.86",
-        "user": "optics",
-        "password": "qwer123456",
         "port": 22,
-        "proxy": "树莓派 (100.69.235.13)",
-        "ssh_cmd": "ssh -J wq@100.69.235.13 optics@10.19.138.86",
+        "user": "optics",
+        "proxy": "raspi-cpolar",
+        "ssh_cmd": "ssh quserver-cpolar",
+    },
+    {
+        "name": "Hermes WebUI",
+        "desc": "端口转发到本地 8787",
+        "host": "10.19.138.86",
+        "port": 8787,
+        "user": "optics",
+        "proxy": "raspi-cpolar",
+        "ssh_cmd": "ssh hermes -N",
     },
 ]
 
@@ -65,7 +72,7 @@ def fetch_stats():
     try:
         cpu_user = float(sections.get('CPU', ['0'])[0])
         stats['cpu'] = {'usage': round(cpu_user, 1)}
-    except:
+    except Exception:
         stats['cpu'] = {'usage': 0}
 
     try:
@@ -75,7 +82,7 @@ def fetch_stats():
             'total': total, 'used': used,
             'percent': round(used / total * 100, 1)
         }
-    except:
+    except Exception:
         stats['memory'] = {'total': 0, 'used': 0, 'percent': 0}
 
     try:
@@ -85,7 +92,7 @@ def fetch_stats():
             'total': total, 'used': used,
             'percent': round(used / total * 100, 1)
         }
-    except:
+    except Exception:
         stats['disk'] = {'total': 0, 'used': 0, 'percent': 0}
 
     gpus = []
@@ -104,7 +111,7 @@ def fetch_stats():
                     'temperature': float(parts[5]),
                     'power': float(parts[6]) if parts[6] != '[N/A]' else 0
                 })
-            except:
+            except Exception:
                 pass
     stats['gpus'] = gpus
     return stats
@@ -120,16 +127,13 @@ HTML = """<!DOCTYPE html>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #0f1117; color: #e2e8f0; font-family: 'SF Pro Display', -apple-system, sans-serif; padding: 24px; }
   h1 { font-size: 20px; font-weight: 600; margin-bottom: 24px; color: #f8fafc; }
-  h1 span { color: #64748b; font-weight: 400; font-size: 14px; margin-left: 12px; }
 
-  /* Tabs */
-  .tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid #2d3148; padding-bottom: 0; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid #2d3148; }
   .tab { padding: 8px 20px; border-radius: 8px 8px 0 0; cursor: pointer; font-size: 14px; color: #64748b; border: 1px solid transparent; border-bottom: none; position: relative; bottom: -1px; }
   .tab.active { color: #f8fafc; background: #1e2130; border-color: #2d3148; }
   .tab-content { display: none; }
   .tab-content.active { display: block; }
 
-  /* Cards */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
   .card { background: #1e2130; border-radius: 12px; padding: 20px; border: 1px solid #2d3148; }
   .card-title { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
@@ -142,26 +146,20 @@ HTML = """<!DOCTYPE html>
   .red { color: #f87171; } .bar.red { background: #f87171; }
   .blue { color: #60a5fa; } .bar.blue { background: #60a5fa; }
 
-  /* Server cards */
   .server-card { background: #1e2130; border-radius: 12px; padding: 24px; border: 1px solid #2d3148; margin-bottom: 16px; }
-  .server-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-  .server-name { font-size: 18px; font-weight: 700; }
-  .server-desc { font-size: 13px; color: #64748b; margin-top: 2px; }
-  .badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: #1a2744; color: #60a5fa; border: 1px solid #1e3a6e; }
+  .server-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .server-desc { font-size: 13px; color: #64748b; margin-bottom: 20px; }
   .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
   .info-item { background: #0f1117; border-radius: 8px; padding: 12px 16px; }
   .info-label { font-size: 11px; color: #64748b; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
   .info-value { font-size: 14px; font-weight: 600; font-family: 'SF Mono', monospace; word-break: break-all; }
-  .info-value.password { color: #f87171; }
   .cmd-box { background: #0f1117; border-radius: 8px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #2d3148; }
   .cmd-text { font-family: 'SF Mono', monospace; font-size: 13px; color: #4ade80; flex: 1; word-break: break-all; }
   .copy-btn { background: #2d3148; border: 1px solid #3d4168; color: #94a3b8; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
   .copy-btn:hover { background: #3d4168; color: #e2e8f0; }
   .copy-btn.copied { background: #14532d; border-color: #166534; color: #4ade80; }
   .section-label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
-  .proxy-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #94a3b8; background: #1e2130; border: 1px solid #2d3148; border-radius: 6px; padding: 4px 10px; }
 
-  /* GPU cards */
   .gpu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
   .gpu-card { background: #1e2130; border-radius: 12px; padding: 20px; border: 1px solid #2d3148; }
   .gpu-name { font-size: 13px; font-weight: 600; margin-bottom: 16px; color: #94a3b8; }
@@ -172,7 +170,7 @@ HTML = """<!DOCTYPE html>
   .refresh-btn { background: #2d3148; border: 1px solid #3d4168; color: #94a3b8; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; }
   .refresh-btn:hover { background: #3d4168; color: #e2e8f0; }
   .footer { margin-top: 16px; font-size: 12px; color: #374151; text-align: right; }
-  #status { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: 6px; }
+  #status { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-left: 6px; vertical-align: middle; }
   #status.loading { background: #facc15; }
   #status.error { background: #f87171; }
 </style>
@@ -182,15 +180,13 @@ HTML = """<!DOCTYPE html>
 
 <div class="tabs">
   <div class="tab active" onclick="switchTab('connections')">连接信息</div>
-  <div class="tab" onclick="switchTab('monitor')">QuServer 监控 <span id="status" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-left:6px;vertical-align:middle;"></span></div>
+  <div class="tab" onclick="switchTab('monitor')">QuServer 监控 <span id="status"></span></div>
 </div>
 
-<!-- 连接信息 Tab -->
 <div class="tab-content active" id="tab-connections">
   <div id="server-list"></div>
 </div>
 
-<!-- 监控 Tab -->
 <div class="tab-content" id="tab-monitor">
   <div class="grid">
     <div class="card">
@@ -242,28 +238,20 @@ function renderServers() {
   const el = document.getElementById('server-list');
   el.innerHTML = SERVERS.map(s => `
     <div class="server-card">
-      <div class="server-header">
-        <div>
-          <div class="server-name">${s.name}</div>
-          <div class="server-desc">${s.desc}</div>
-        </div>
-      </div>
+      <div class="server-name">${s.name}</div>
+      <div class="server-desc">${s.desc}</div>
       <div class="info-grid">
         <div class="info-item">
           <div class="info-label">主机地址</div>
           <div class="info-value">${s.host}</div>
         </div>
         <div class="info-item">
-          <div class="info-label">用户名</div>
-          <div class="info-value">${s.user}</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">密码</div>
-          <div class="info-value password">${s.password}</div>
-        </div>
-        <div class="info-item">
           <div class="info-label">端口</div>
           <div class="info-value">${s.port}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">用户名</div>
+          <div class="info-value">${s.user}</div>
         </div>
         ${s.proxy ? `<div class="info-item">
           <div class="info-label">跳板机</div>
@@ -284,6 +272,7 @@ function fmt(bytes) {
   if (bytes > 1e9)  return (bytes/1e9).toFixed(1) + ' GB';
   return (bytes/1e6).toFixed(0) + ' MB';
 }
+
 function colorClass(pct) {
   if (pct < 60) return 'green';
   if (pct < 85) return 'yellow';
@@ -294,7 +283,6 @@ function refreshMonitor() {
   document.getElementById('status').className = 'loading';
   fetch('/api/stats').then(r => r.json()).then(d => {
     document.getElementById('last-update').textContent = new Date().toLocaleTimeString('zh-CN') + ' 更新';
-    document.getElementById('status').style.background = '#4ade80';
     document.getElementById('status').className = '';
 
     const cp = d.cpu.usage, cc = colorClass(cp);
@@ -329,7 +317,7 @@ function refreshMonitor() {
       </div>`;
     }).join('');
   }).catch(() => {
-    document.getElementById('status').style.background = '#f87171';
+    document.getElementById('status').className = 'error';
     document.getElementById('last-update').textContent = '连接失败';
   });
 }
